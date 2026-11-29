@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"1v1 coin-based video chat — WebSocket signaling server + plain-JS web client (WebRTC, peer-to-peer media)","main":"server/server.js","name":"coin-video-chat","scripts":{"start":"node server/server.js","test":"node test-ws.js"},"version":"1.0.0"}
