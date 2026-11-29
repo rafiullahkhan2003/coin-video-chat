@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Coin Video Chat — Random 1v1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header>
+    <h1>🎲 Coin Video Chat</h1>
+    <div id="wallet" class="wallet hidden">Balance: <b id="coinBalance">0</b> coins</div>
+  </header>
+
+  <div id="status" class="status">Connecting to server…</div>
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen">
+    <p class="intro">Tap <b>Start Video Chat</b> and meet a random stranger for a private 1v1 video call. Tap <b>Next</b> any time to meet someone new. Chatting costs <b>10 coins / minute</b>.</p>
+    <label for="displayName">Display name</label>
+    <input id="displayName" type="text" maxlength="40" placeholder="Your name" autocomplete="off">
+    <label>I am</label>
+    <div class="seg-row" id="genderRow">
+      <button class="seg-btn" data-gender="male">👨 Male</button>
+      <button class="seg-btn" data-gender="female">👩 Female</button>
+    </div>
+    <label>I want to meet</label>
+    <div class="seg-row" id="prefRow">
+      <button class="seg-btn" data-pref="women">👩 Women</button>
+      <button class="seg-btn" data-pref="anyone">🌍 Anyone</button>
+    </div>
+    <label for="ownerCode">Owner code <span class="muted">(optional — owner chats free)</span></label>
+    <input id="ownerCode" type="password" maxlength="40" placeholder="Owner code (optional)" autocomplete="off">
+    <button id="btnStart" class="primary big">▶ Start Video Chat</button>
+    <button id="btnBuyCoins" class="secondary">Buy 100 coins (demo)</button>
+    <p class="fine">Demo: coins are free and stored on the server. No real payment. Video is peer-to-peer — the server never sees your video. Matches happen only between real people who are online right now.</p>
+  </section>
+
+  <!-- ============ SEARCHING ============ -->
+  <section id="screen-searching" class="screen hidden">
+    <div class="spinner"></div>
+    <h2>Looking for someone…</h2>
+    <p class="intro">Waiting for a stranger who matches what you're looking for. If nobody else is online right now, you'll keep waiting — try again in a bit.</p>
+    <p id="searchStatus" class="hint"></p>
+    <button id="btnCancelSearch" class="secondary">Cancel</button>
+  </section>
+
+  <!-- ============ CALL ============ -->
+  <section id="screen-call" class="screen hidden">
+    <div class="video-wrap">
+      <video id="remoteVideo" autoplay playsinline></video>
+      <video id="localVideo" autoplay playsinline muted></video>
+      <div id="remoteName" class="peer-name"></div>
+    </div>
+    <div class="call-info">
+      <span>⏱ <b id="callTimer">00:00</b></span>
+      <span id="callCoins">🪙 <b id="callBalance">0</b> coins</span>
+    </div>
+    <p id="callHint" class="hint">Connecting video…</p>
+    <div class="call-controls">
+      <button id="btnNext" class="primary big">➡️ Next</button>
+      <button id="btnEndCall" class="danger">📵 End</button>
+    </div>
+    <div class="call-controls">
+      <button id="btnMute" class="ctrl">🎙️ Mute</button>
+      <button id="btnCam" class="ctrl">📷 Camera off</button>
+    </div>
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
